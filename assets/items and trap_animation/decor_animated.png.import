@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxpg5ysx40l8r"
-path="res://.godot/imported/side_torch_3.png-e2e276a0ca917e7dc87c11e75d46d1be.ctex"
+uid="uid://cqbk86n7olt14"
+path="res://.godot/imported/decor_animated.png-0ed76387052c64522b32178afe1cf9c8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/items and trap_animation/torch/side_torch_3.png"
-dest_files=["res://.godot/imported/side_torch_3.png-e2e276a0ca917e7dc87c11e75d46d1be.ctex"]
+source_file="res://assets/items and trap_animation/decor_animated.png"
+dest_files=["res://.godot/imported/decor_animated.png-0ed76387052c64522b32178afe1cf9c8.ctex"]
 
 [params]
 
