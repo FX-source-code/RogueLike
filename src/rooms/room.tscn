@@ -1,7 +1,16 @@
-[gd_scene load_steps=3 format=4 uid="uid://c3atmlwsvfu14"]
+[gd_scene load_steps=7 format=4 uid="uid://c3atmlwsvfu14"]
 
 [ext_resource type="TileSet" uid="uid://b4qyknydu6iyp" path="res://assets/tilesets/room.tres" id="1_t665v"]
 [ext_resource type="PackedScene" uid="uid://dra5polvbwhf7" path="res://src/entities/player/player.tscn" id="2_pdypr"]
+[ext_resource type="Script" uid="uid://dpfxuu3fnar7u" path="res://src/entities/player/hitboxtest.gd" id="3_7i7i2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8eo6q"]
+size = Vector2(50, 41)
+
+[sub_resource type="Gradient" id="Gradient_0mfjg"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_0bf0a"]
+gradient = SubResource("Gradient_0mfjg")
 
 [node name="Room" type="Node2D"]
 y_sort_enabled = true
@@ -23,3 +32,18 @@ tile_set = ExtResource("1_t665v")
 
 [node name="Player" parent="." instance=ExtResource("2_pdypr")]
 position = Vector2(237, 109)
+
+[node name="Test" type="Node2D" parent="."]
+position = Vector2(207, 111)
+
+[node name="HitBox" type="Area2D" parent="Test"]
+script = ExtResource("3_7i7i2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Test/HitBox"]
+position = Vector2(-84, -14.5)
+shape = SubResource("RectangleShape2D_8eo6q")
+
+[node name="Sprite2D" type="Sprite2D" parent="Test"]
+position = Vector2(-84, -14.375)
+scale = Vector2(0.195312, 40.75)
+texture = SubResource("GradientTexture1D_0bf0a")

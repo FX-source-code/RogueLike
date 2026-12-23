@@ -36,7 +36,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("HurtBoxLeft:monitoring")
+tracks/2/path = NodePath("HurtBoxLeft:monitorable")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -48,7 +48,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("HurtBoxDown:monitoring")
+tracks/3/path = NodePath("HurtBoxDown:monitorable")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -60,7 +60,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("HurtBoxUp:monitoring")
+tracks/4/path = NodePath("HurtBoxUp:monitorable")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -89,7 +89,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("HurtBoxDown:monitoring")
+tracks/1/path = NodePath("HurtBoxDown:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -118,7 +118,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("HurtBoxLeft:monitoring")
+tracks/1/path = NodePath("HurtBoxLeft:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -147,7 +147,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("HurtBoxRight:monitoring")
+tracks/1/path = NodePath("HurtBoxRight:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -176,7 +176,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("HurtBoxUp:monitoring")
+tracks/1/path = NodePath("HurtBoxUp:monitorable")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -449,7 +449,6 @@ transitions = ["MoveState", "AttackState", SubResource("AnimationNodeStateMachin
 graph_offset = Vector2(-171, -65)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_ueoti"]
-graph_offset = Vector2(-316, -83)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_usn3b")
 nodes/StateMachine/position = Vector2(-40, 100)
 node_connections = [&"output", 0, &"StateMachine"]
@@ -491,23 +490,25 @@ parameters/StateMachine/AttackState/blend_position = Vector2(0.000529885, -0.261
 parameters/StateMachine/MoveState/StandState/blend_position = Vector2(-0.00105709, -0.292793)
 parameters/StateMachine/MoveState/WalkState/blend_position = Vector2(0, -0.427027)
 
-[node name="HurtBoxDown" type="Area2D" parent="."]
+[node name="HurtBoxDown" type="Area2D" parent="." groups=["player_hurtbox"]]
 monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxDown"]
 position = Vector2(0.5, 3.25)
 shape = SubResource("RectangleShape2D_vt6n5")
 debug_color = Color(0.259471, 0.75515, 1.92523e-06, 0.42)
 
-[node name="HurtBoxUp" type="Area2D" parent="."]
+[node name="HurtBoxUp" type="Area2D" parent="." groups=["player_hurtbox"]]
 monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxUp"]
 position = Vector2(-2, -16)
 shape = SubResource("RectangleShape2D_muk8e")
 debug_color = Color(0.259471, 0.75515, 1.92523e-06, 0.42)
 
-[node name="HurtBoxRight" type="Area2D" parent="."]
+[node name="HurtBoxRight" type="Area2D" parent="." groups=["player_hurtbox"]]
 monitoring = false
 monitorable = false
 
@@ -516,8 +517,9 @@ position = Vector2(9.25, -8)
 shape = SubResource("RectangleShape2D_wrxq6")
 debug_color = Color(0.259471, 0.75515, 1.92523e-06, 0.42)
 
-[node name="HurtBoxLeft" type="Area2D" parent="."]
+[node name="HurtBoxLeft" type="Area2D" parent="." groups=["player_hurtbox"]]
 monitoring = false
+monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBoxLeft"]
 position = Vector2(-11, -8)
