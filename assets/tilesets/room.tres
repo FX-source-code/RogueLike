@@ -133,6 +133,7 @@ texture = ExtResource("1_t240e")
 7:7/0/y_sort_origin = -500
 8:7/0 = 0
 9:7/0 = 0
+9:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-10.2519, 12.4103, 11.511, 12.5901, 8, 8, -8, 8)
 0:8/0 = 0
 1:8/0 = 0
 2:8/0 = 0
