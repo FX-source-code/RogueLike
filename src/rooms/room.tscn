@@ -44,6 +44,6 @@ position = Vector2(-84, -14.5)
 shape = SubResource("RectangleShape2D_8eo6q")
 
 [node name="Sprite2D" type="Sprite2D" parent="Test"]
-position = Vector2(-84, -14.375)
+position = Vector2(-84, -14)
 scale = Vector2(0.195312, 40.75)
 texture = SubResource("GradientTexture1D_0bf0a")
