@@ -17,6 +17,7 @@ extends Entity
 
 
 var direction :Vector2 = Vector2.ZERO
+var last_direction :Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	timer.wait_time = path_creation_cooldown
@@ -33,6 +34,23 @@ func _on_area_entered(area :Area2D) -> void:
 	if area.is_in_group("player_hurtbox") :
 		take_damage(1)
 
+func take_damage(value :float) -> void:
+	super(value)
+	
+	if is_dead :
+		return
+	
+	animation_tree.active = false
+	
+	if last_direction.x >= 0 :
+		animation_player.play("take_damage_right")
+	else :
+		animation_player.play("take_damage_left")
+	
+	await animation_player.animation_finished
+	
+	animation_tree.active = true
+
 func die() -> void:
 	if is_dead == true :
 		return
@@ -43,7 +61,9 @@ func die() -> void:
 	$HurtBox/CollisionShape2D.set_deferred("disabled", true)
 	$SwordHurtBox/CollisionShape2D.set_deferred("disabled", true)
 	
-	if direction.x >= 0 :
+	animation_tree.active = false
+	
+	if last_direction.x >= 0 :
 		animation_player.play("die_right")
 	else :
 		animation_player.play("die_left")
@@ -56,14 +76,20 @@ func _on_timer_timeout() :
 	create_path()
 
 func _physics_process(delta :float) -> void:
-	if is_dead :
+	if is_dead:
 		return
+	if navigation_agent_2d.is_navigation_finished() :
+		direction = Vector2.ZERO
+		return
+	
 	direction = to_local(navigation_agent_2d.get_next_path_position()).normalized()
-	print(direction.length())
 	var direction_velocity :Vector2 = direction * speed
+	
+	last_direction = direction
 	
 	if direction != Vector2.ZERO:
 		var direction_vector :Vector2 = Vector2(direction.x, -direction.y)
+		#BlendSpaces 1D
 		animation_tree.set("parameters/StateMachine/MoveState/WalkState/blend_position", direction_vector.x)
 		animation_tree.set("parameters/StateMachine/MoveState/StandState/blend_position", direction_vector.x)
 		animation_tree.set("parameters/StateMachine/AttackState/blend_position", direction_vector.x)
@@ -73,4 +99,6 @@ func _physics_process(delta :float) -> void:
 	move_and_slide()
 
 func create_path() -> void :
+	if not is_instance_valid(entity_to_follow) :
+		return
 	navigation_agent_2d.target_position = entity_to_follow.global_position
