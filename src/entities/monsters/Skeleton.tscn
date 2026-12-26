@@ -563,7 +563,6 @@ node_connections = [&"output", 0, &"StateMachine"]
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_kj7m4")
-invincible_time = 0.7
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1194547323]
 position = Vector2(3, -13)

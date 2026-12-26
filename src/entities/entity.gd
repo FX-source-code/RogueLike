@@ -11,7 +11,7 @@ signal death
 @export_category("Health")
 @export var max_health :float = 0
 @export_category("Stun and Invincibility")
-@export var invincible_time :float = 1.7
+@export var default_invincible_time :float = 1.7
 @export var default_stun_time :float = 0.5
 @export var default_stun_attack_time :float = 0.5
 
@@ -19,6 +19,7 @@ var health :float
 var is_dead :bool = false
 var is_invincible :bool = false
 var is_stunned :bool = false
+var stun_duration :float = default_stun_time
 
 func _ready() -> void :
 	health = max_health
@@ -27,6 +28,11 @@ func invincible(time :float) -> void :
 	is_invincible = true
 	await get_tree().create_timer(time).timeout
 	is_invincible = false
+
+func stun(time :float) -> void :
+	is_stunned = true
+	await get_tree().create_timer(time).timeout
+	is_stunned = false
 
 func take_damage(value :float) -> void :
 	if is_invincible or is_dead :
@@ -42,7 +48,7 @@ func take_damage(value :float) -> void :
 	
 	damage_taken.emit(health, value)
 	
-	invincible(invincible_time)
+	invincible(default_invincible_time)
 
 func decrease_max_health(value :float) -> void :
 	max_health -= value
@@ -57,7 +63,7 @@ func decrease_max_health(value :float) -> void :
 	
 	max_health_decreased.emit(max_health, value)
 	
-	invincible(invincible_time)
+	invincible(default_invincible_time)
 
 func increase_max_health(value :float) -> void :
 	max_health += value

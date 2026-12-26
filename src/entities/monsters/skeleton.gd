@@ -1,6 +1,6 @@
 extends Entity
 
-@export_category("Health")
+@export_category("Health and Damage")
 @export var minimum_health :int = 2
 @export var maximum_health :int = 4
 @export_category("Movement")
@@ -51,7 +51,11 @@ func take_damage(value :float) -> void:
 	else :
 		animation_player.play("take_damage_left")
 	
-	await animation_player.animation_finished
+	stun_duration = animation_player.current_animation_length + 0.2
+	
+	stun(stun_duration)
+	
+	await get_tree().create_timer(stun_duration).timeout
 	
 	if is_dead :
 		return
@@ -83,7 +87,7 @@ func _on_timer_timeout() :
 	create_path()
 
 func _physics_process(delta :float) -> void:
-	if is_dead:
+	if is_dead or is_stunned:
 		return
 	if navigation_agent_2d.is_navigation_finished() :
 		direction = Vector2.ZERO
