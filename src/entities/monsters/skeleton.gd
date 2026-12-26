@@ -21,6 +21,13 @@ var direction :Vector2 = Vector2.ZERO
 var last_direction :Vector2 = Vector2.ZERO
 
 func _ready() -> void:
+	if not is_instance_valid(entity_to_follow) :
+		var nodes_in_player_group = get_tree().get_nodes_in_group("player")
+		if nodes_in_player_group.is_empty() :
+			entity_to_follow = null
+		else :
+			entity_to_follow = nodes_in_player_group[0]
+	
 	timer.wait_time = path_creation_cooldown
 	
 	hitbox.area_entered.connect(_on_area_entered)
@@ -53,9 +60,7 @@ func take_damage(value :float) -> void:
 	
 	stun_duration = animation_player.current_animation_length + 0.2
 	
-	stun(stun_duration)
-	
-	await get_tree().create_timer(stun_duration).timeout
+	await stun(stun_duration)
 	
 	if is_dead :
 		return
