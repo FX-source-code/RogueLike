@@ -8,6 +8,7 @@ extends Entity
 @export var lerp_speed :float = 10000
 @export var entity_to_follow :Entity
 @export var path_creation_cooldown :float = 0.2
+@export var facing_threshold :float = 0.1
 
 @onready var hitbox :Area2D = $Hitbox
 @onready var animation_player :AnimationPlayer = $AnimationPlayer
@@ -91,9 +92,8 @@ func _physics_process(delta :float) -> void:
 	direction = to_local(navigation_agent_2d.get_next_path_position()).normalized()
 	var direction_velocity :Vector2 = direction * speed
 	
-	last_direction = direction
-	
-	if direction != Vector2.ZERO:
+	if abs(direction.x) > facing_threshold :
+		last_direction = direction
 		var direction_vector :Vector2 = Vector2(direction.x, -direction.y)
 		#BlendSpaces 1D
 		animation_tree.set("parameters/StateMachine/MoveState/WalkState/blend_position", direction_vector.x)
