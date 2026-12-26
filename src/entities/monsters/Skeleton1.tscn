@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8t3kb8veo7h7"]
 
-[ext_resource type="Texture2D" uid="uid://blcs5wjohhkex" path="res://assets/Character_animation/skeleton1_sheet.png" id="1_k4i4b"]
-[ext_resource type="Script" uid="uid://b73436qq1y5m2" path="res://src/entities/monsters/skeleton.gd" id="1_kj7m4"]
+[ext_resource type="Script" uid="uid://b73436qq1y5m2" path="res://src/entities/monsters/skeleton1.gd" id="1_r8dx4"]
+[ext_resource type="Texture2D" uid="uid://blcs5wjohhkex" path="res://assets/Character_animation/skeleton1_sheet.png" id="2_50eqh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k4i4b"]
 radius = 4.12311
@@ -55,6 +55,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordHurtBox/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_0qnal"]
 resource_name = "attack_right"
@@ -96,6 +108,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [1, 2, 3, 4, 5, 6, 7, 8]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordHurtBox/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8892656),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
 
 [sub_resource type="Animation" id="Animation_kos0q"]
 resource_name = "attack_left"
@@ -136,6 +160,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordHurtBox/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.8856874),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
 }
 
 [sub_resource type="Animation" id="Animation_qd5kd"]
@@ -485,7 +521,19 @@ _data = {
 &"walk_right": SubResource("Animation_i0uyj")
 }
 
-[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_kj7m4"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_r8dx4"]
+animation = &"attack_left"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_50eqh"]
+animation = &"attack_right"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_ib23p"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_r8dx4")
+blend_point_0/pos = -1.0
+blend_point_0/name = &"attack_left"
+blend_point_1/node = SubResource("AnimationNodeAnimation_50eqh")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"attack_right"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kj7m4"]
 animation = &"idle_left"
@@ -539,36 +587,37 @@ graph_offset = Vector2(-303, 4)
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8bqxf"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_m22he"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lrlb0"]
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_33d71"]
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ewjoq"]
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_qd5kd"]
-states/AttackState/node = SubResource("AnimationNodeBlendSpace2D_kj7m4")
-states/AttackState/position = Vector2(429, 180)
+states/AttackState/node = SubResource("AnimationNodeBlendSpace1D_ib23p")
+states/AttackState/position = Vector2(429, 186)
 states/MoveState/node = SubResource("AnimationNodeStateMachine_kos0q")
 states/MoveState/position = Vector2(429, 99)
-transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_8bqxf"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_m22he"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_33d71")]
+transitions = ["Start", "MoveState", SubResource("AnimationNodeStateMachineTransition_8bqxf"), "MoveState", "AttackState", SubResource("AnimationNodeStateMachineTransition_lrlb0"), "AttackState", "MoveState", SubResource("AnimationNodeStateMachineTransition_ewjoq")]
 graph_offset = Vector2(-267, -12)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_7endn"]
-graph_offset = Vector2(-434, -4)
+graph_offset = Vector2(-379, 33)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_qd5kd")
 nodes/StateMachine/position = Vector2(-80, 120)
 node_connections = [&"output", 0, &"StateMachine"]
 
 [node name="Skeleton1" type="CharacterBody2D" unique_id=2008014270]
 collision_layer = 2
-collision_mask = 4
+collision_mask = 6
 motion_mode = 1
 wall_min_slide_angle = 0.0
-script = ExtResource("1_kj7m4")
+script = ExtResource("1_r8dx4")
+default_invincible_time = 0.6
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1194547323]
 position = Vector2(3, -13)
-texture = ExtResource("1_k4i4b")
+texture = ExtResource("2_50eqh")
 hframes = 47
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834921102]
@@ -591,9 +640,9 @@ shape = SubResource("CircleShape2D_i0uyj")
 debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 
 [node name="SwordHurtBox" type="Area2D" parent="." unique_id=1774450692 groups=["enemy_hurtbox"]]
+position = Vector2(8, -4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SwordHurtBox" unique_id=404350763]
-position = Vector2(21.25, -4.5)
 shape = SubResource("RectangleShape2D_b3y54")
 disabled = true
 debug_color = Color(0, 0.643634, 0.283533, 0.419608)
@@ -602,6 +651,7 @@ debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 libraries/ = SubResource("AnimationLibrary_m22he")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=95549414]
+debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=604409881]
 wait_time = 0.2
@@ -611,7 +661,7 @@ autostart = true
 tree_root = SubResource("AnimationNodeBlendTree_7endn")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
-parameters/StateMachine/AttackState/blend_position = Vector2(0, 0)
+parameters/StateMachine/AttackState/blend_position = 0.0
 parameters/StateMachine/AttackState/observer = null
 parameters/StateMachine/MoveState/StandState/blend_position = -0.00106609
 parameters/StateMachine/MoveState/StandState/observer = null
