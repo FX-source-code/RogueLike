@@ -22,11 +22,7 @@ var last_direction :Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	if not is_instance_valid(entity_to_follow) :
-		var nodes_in_player_group = get_tree().get_nodes_in_group("player")
-		if nodes_in_player_group.is_empty() :
-			entity_to_follow = null
-		else :
-			entity_to_follow = nodes_in_player_group[0]
+		entity_to_follow = get_tree().get_first_node_in_group("player")
 	
 	timer.wait_time = path_creation_cooldown
 	
@@ -39,8 +35,9 @@ func _ready() -> void:
 	super()
 
 func _on_area_entered(area :Area2D) -> void:
-	if area.is_in_group("player_hurtbox") :
-		take_damage(1)
+	if not area.is_in_group("player_hurtbox") :
+		return
+	take_damage(1)
 
 func take_damage(value :float) -> void:
 	if is_invincible:

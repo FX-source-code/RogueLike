@@ -478,10 +478,15 @@ size = Vector2(14, 10)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wrxq6"]
 size = Vector2(9.5, 14)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vt6n5"]
+radius = 5.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1885555977 groups=["player"]]
 y_sort_enabled = true
+collision_mask = 5
 motion_mode = 1
 script = ExtResource("1_gmfve")
+max_health = 3.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1970144925]
 position = Vector2(-1, -7)
@@ -538,3 +543,10 @@ position = Vector2(-11, -8)
 shape = SubResource("RectangleShape2D_wrxq6")
 disabled = true
 debug_color = Color(0.259471, 0.75515, 1.92523e-06, 0.42)
+
+[node name="HitBox" type="Area2D" parent="." unique_id=286790890]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=915509329]
+position = Vector2(-0.5, -4)
+shape = SubResource("CircleShape2D_vt6n5")
+debug_color = Color(1, 0, 0, 0.5764706)

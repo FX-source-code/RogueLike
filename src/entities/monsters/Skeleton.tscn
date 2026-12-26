@@ -560,6 +560,8 @@ nodes/StateMachine/position = Vector2(-80, 120)
 node_connections = [&"output", 0, &"StateMachine"]
 
 [node name="Skeleton1" type="CharacterBody2D" unique_id=2008014270]
+collision_layer = 2
+collision_mask = 4
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_kj7m4")
@@ -581,18 +583,19 @@ position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_i0uyj")
 debug_color = Color(1, 0.00392157, 0, 0.419608)
 
-[node name="HurtBox" type="Area2D" parent="." unique_id=585957760]
+[node name="HurtBox" type="Area2D" parent="." unique_id=585957760 groups=["enemy_hurtbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=358998830]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_i0uyj")
 debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 
-[node name="SwordHurtBox" type="Area2D" parent="." unique_id=1774450692]
+[node name="SwordHurtBox" type="Area2D" parent="." unique_id=1774450692 groups=["enemy_hurtbox"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SwordHurtBox" unique_id=404350763]
 position = Vector2(21.25, -4.5)
 shape = SubResource("RectangleShape2D_b3y54")
+disabled = true
 debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2072426794]
