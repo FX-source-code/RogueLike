@@ -35,6 +35,9 @@ func _on_area_entered(area :Area2D) -> void:
 		take_damage(1)
 
 func take_damage(value :float) -> void:
+	if is_invincible:
+		return
+	
 	super(value)
 	
 	if is_dead :
@@ -48,6 +51,9 @@ func take_damage(value :float) -> void:
 		animation_player.play("take_damage_left")
 	
 	await animation_player.animation_finished
+	
+	if is_dead :
+		return
 	
 	animation_tree.active = true
 

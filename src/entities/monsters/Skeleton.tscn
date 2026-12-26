@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://8t3kb8veo7h7"]
+[gd_scene format=3 uid="uid://8t3kb8veo7h7"]
 
 [ext_resource type="Texture2D" uid="uid://blcs5wjohhkex" path="res://assets/Character_animation/skeleton1_sheet.png" id="1_k4i4b"]
 [ext_resource type="Script" uid="uid://b73436qq1y5m2" path="res://src/entities/monsters/skeleton.gd" id="1_kj7m4"]
@@ -494,11 +494,13 @@ animation = &"idle_left"
 animation = &"idle_right"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_i0uyj"]
+blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_kj7m4")
 blend_point_0/pos = -1.0
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_heeny")
 blend_point_1/pos = 1.0
-blend_mode = 1
+blend_point_1/name = &"1"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b3y54"]
 animation = &"walk_left"
@@ -507,11 +509,13 @@ animation = &"walk_left"
 animation = &"walk_right"
 
 [sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_0qnal"]
+blend_mode = 1
 blend_point_0/node = SubResource("AnimationNodeAnimation_b3y54")
 blend_point_0/pos = -1.0
+blend_point_0/name = &"0"
 blend_point_1/node = SubResource("AnimationNodeAnimation_6mxwf")
 blend_point_1/pos = 1.0
-blend_mode = 1
+blend_point_1/name = &"1"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kos0q"]
 advance_mode = 2
@@ -555,58 +559,59 @@ nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_qd5kd")
 nodes/StateMachine/position = Vector2(-80, 120)
 node_connections = [&"output", 0, &"StateMachine"]
 
-[node name="Skeleton1" type="CharacterBody2D"]
+[node name="Skeleton1" type="CharacterBody2D" unique_id=2008014270]
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_kj7m4")
 invincible_time = 0.7
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1194547323]
 position = Vector2(3, -13)
 texture = ExtResource("1_k4i4b")
 hframes = 47
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834921102]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_k4i4b")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1595503557]
 script = SubResource("GDScript_heeny")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=19839594]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_i0uyj")
 debug_color = Color(1, 0.00392157, 0, 0.419608)
 
-[node name="HurtBox" type="Area2D" parent="."]
+[node name="HurtBox" type="Area2D" parent="." unique_id=585957760]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=358998830]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_i0uyj")
 debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 
-[node name="SwordHurtBox" type="Area2D" parent="."]
+[node name="SwordHurtBox" type="Area2D" parent="." unique_id=1774450692]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordHurtBox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwordHurtBox" unique_id=404350763]
 position = Vector2(21.25, -4.5)
 shape = SubResource("RectangleShape2D_b3y54")
 debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_m22he")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2072426794]
+libraries/ = SubResource("AnimationLibrary_m22he")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=95549414]
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=604409881]
 wait_time = 0.2
 autostart = true
 
-[node name="AnimationTree" type="AnimationTree" parent="."]
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=960088897]
 tree_root = SubResource("AnimationNodeBlendTree_7endn")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 parameters/StateMachine/AttackState/blend_position = Vector2(0, 0)
+parameters/StateMachine/AttackState/observer = null
 parameters/StateMachine/MoveState/StandState/blend_position = -0.00106609
+parameters/StateMachine/MoveState/StandState/observer = null
 parameters/StateMachine/MoveState/WalkState/blend_position = 0.0
+parameters/StateMachine/MoveState/WalkState/observer = null

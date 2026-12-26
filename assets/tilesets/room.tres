@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=39 format=3 uid="uid://b4qyknydu6iyp"]
+[gd_resource type="TileSet" format=3 uid="uid://b4qyknydu6iyp"]
 
 [ext_resource type="Texture2D" uid="uid://cmh6vi3p0glav" path="res://assets/character and tileset/Dungeon_Tileset.png" id="1_t240e"]
 [ext_resource type="Texture2D" uid="uid://cqbk86n7olt14" path="res://assets/items and trap_animation/decor_animated.png" id="2_mjpul"]

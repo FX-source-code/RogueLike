@@ -17,19 +17,19 @@ signal death
 
 var health :float
 var is_dead :bool = false
-var invincibility :bool = false
+var is_invincible :bool = false
 var is_stunned :bool = false
 
 func _ready() -> void :
 	health = max_health
 
 func invincible(time :float) -> void :
-	invincibility = true
+	is_invincible = true
 	await get_tree().create_timer(time).timeout
-	invincibility = false
+	is_invincible = false
 
 func take_damage(value :float) -> void :
-	if invincibility or is_dead :
+	if is_invincible or is_dead :
 		return
 	
 	health -= value
