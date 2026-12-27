@@ -1,9 +1,7 @@
 [gd_scene format=4 uid="uid://c3atmlwsvfu14"]
 
-[ext_resource type="PackedScene" uid="uid://qki8tm17wjme" path="res://src/hud/hud.tscn" id="1_8eo6q"]
 [ext_resource type="TileSet" uid="uid://b4qyknydu6iyp" path="res://assets/tilesets/room.tres" id="1_t665v"]
-[ext_resource type="PackedScene" uid="uid://dra5polvbwhf7" path="res://src/entities/player/player.tscn" id="2_pdypr"]
-[ext_resource type="PackedScene" uid="uid://8t3kb8veo7h7" path="res://src/entities/monsters/Skeleton1.tscn" id="3_7i7i2"]
+[ext_resource type="PackedScene" uid="uid://8t3kb8veo7h7" path="res://src/entities/monsters/Type-1_Skeleton.tscn" id="2_pdypr"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_0bf0a"]
 vertices = PackedVector2Array(224, 76, 224, 139, 176, 132, 176, 76, 256, 100, 257, 100, 257, 101, 271, 101, 271, 100, 272, 100, 272, 62, 283, 62, 283, 139, 240, 139, 240, 76, 239, 76, 239, 75, 225, 75, 225, 76, 175, 76, 175, 75, 161, 75, 161, 76, 160, 76, 160, 132, 161, 132, 161, 133, 144, 132, 144, 92, 143, 92, 143, 91, 129, 91, 129, 92, 128, 92, 128, 132, 129, 132, 129, 133, 143, 133, 143, 132, 175, 133, 175, 132, 256, 62, 85, 62, 85, 139)
@@ -14,8 +12,6 @@ agent_radius = 5.0
 
 [node name="Room" type="Node2D" unique_id=1735330055]
 y_sort_enabled = true
-
-[node name="Hud" parent="." unique_id=339233561 instance=ExtResource("1_8eo6q")]
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1281357659]
 z_index = -1
@@ -39,21 +35,14 @@ tile_map_data = PackedByteArray("AAANAAMAAAAFAAcAAAAOAAMAAAAGAAcAAAARAAgAAAAHAAc
 tile_set = ExtResource("1_t665v")
 navigation_enabled = false
 
-[node name="Skeleton1" parent="." unique_id=2008014270 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(186, 86)
-entity_to_follow = NodePath("../Player")
+[node name="Type-1 Skeleton" parent="." unique_id=2008014270 instance=ExtResource("2_pdypr")]
+position = Vector2(277, 80)
 
-[node name="Skeleton2" parent="." unique_id=976420832 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(264, 129)
-entity_to_follow = NodePath("../Player")
+[node name="Type-1 Skeleton2" parent="." unique_id=1285189739 instance=ExtResource("2_pdypr")]
+position = Vector2(252, 127)
 
-[node name="Skeleton3" parent="." unique_id=1123254460 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(278, 77)
-entity_to_follow = NodePath("../Player")
+[node name="Type-1 Skeleton3" parent="." unique_id=207654462 instance=ExtResource("2_pdypr")]
+position = Vector2(95, 78)
 
-[node name="Skeleton4" parent="." unique_id=1694690105 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(185, 135)
-entity_to_follow = NodePath("../Player")
-
-[node name="Player" parent="." unique_id=1953785614 instance=ExtResource("2_pdypr")]
-position = Vector2(99, 90)
+[node name="Type-1 Skeleton4" parent="." unique_id=1127651270 instance=ExtResource("2_pdypr")]
+position = Vector2(152, 136)

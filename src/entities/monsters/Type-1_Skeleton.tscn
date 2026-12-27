@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8t3kb8veo7h7"]
 
-[ext_resource type="Script" uid="uid://b73436qq1y5m2" path="res://src/entities/monsters/skeleton1.gd" id="1_r8dx4"]
-[ext_resource type="Texture2D" uid="uid://blcs5wjohhkex" path="res://assets/Character_animation/skeleton1_sheet.png" id="2_50eqh"]
+[ext_resource type="Script" uid="uid://b73436qq1y5m2" path="res://src/entities/monsters/skeleton1.gd" id="1_sgddm"]
+[ext_resource type="Texture2D" uid="uid://blcs5wjohhkex" path="res://assets/Character_animation/skeleton1_sheet.png" id="2_tevmv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_k4i4b"]
 radius = 4.12311
@@ -643,17 +643,17 @@ nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_qd5kd")
 nodes/StateMachine/position = Vector2(-80, 120)
 node_connections = [&"output", 0, &"StateMachine"]
 
-[node name="Skeleton1" type="CharacterBody2D" unique_id=2008014270]
+[node name="Type-1 Skeleton" type="CharacterBody2D" unique_id=2008014270]
 collision_layer = 2
 collision_mask = 6
 motion_mode = 1
 wall_min_slide_angle = 0.0
-script = ExtResource("1_r8dx4")
+script = ExtResource("1_sgddm")
 default_invincible_time = 0.6
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1194547323]
 position = Vector2(3, -9)
-texture = ExtResource("2_50eqh")
+texture = ExtResource("2_tevmv")
 hframes = 47
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834921102]
