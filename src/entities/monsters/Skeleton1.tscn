@@ -41,7 +41,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(3, -13)]
+"values": [Vector2(3, -9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -82,7 +82,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-3, -13)]
+"values": [Vector2(-3, -9)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -147,7 +147,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(3, -13)]
+"values": [Vector2(3, -9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -200,7 +200,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-3, -13)]
+"values": [Vector2(-3, -9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -241,7 +241,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(3, -13)]
+"values": [Vector2(3, -9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -283,7 +283,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-3, -13)]
+"values": [Vector2(-3, -9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -325,7 +325,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(3, -13)]
+"values": [Vector2(3, -9)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -378,7 +378,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-3, -13)]
+"values": [Vector2(-3, -9)]
 }
 
 [sub_resource type="Animation" id="Animation_33d71"]
@@ -419,7 +419,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(3, -13)]
+"values": [Vector2(3, -9)]
 }
 
 [sub_resource type="Animation" id="Animation_b3y54"]
@@ -461,7 +461,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(-3, -13)]
+"values": [Vector2(-3, -9)]
 }
 
 [sub_resource type="Animation" id="Animation_i0uyj"]
@@ -503,7 +503,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(3, -13)]
+"values": [Vector2(3, -9)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_m22he"]
@@ -616,15 +616,15 @@ script = ExtResource("1_r8dx4")
 default_invincible_time = 0.6
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1194547323]
-position = Vector2(3, -13)
+position = Vector2(3, -9)
 texture = ExtResource("2_50eqh")
 hframes = 47
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1834921102]
-position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_k4i4b")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1595503557]
+position = Vector2(0, 4)
 script = SubResource("GDScript_heeny")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=19839594]
@@ -633,6 +633,7 @@ shape = SubResource("CircleShape2D_i0uyj")
 debug_color = Color(1, 0.00392157, 0, 0.419608)
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=585957760 groups=["enemy_hurtbox"]]
+position = Vector2(0, 4)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=358998830]
 position = Vector2(0, -4)
@@ -640,7 +641,7 @@ shape = SubResource("CircleShape2D_i0uyj")
 debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 
 [node name="SwordHurtBox" type="Area2D" parent="." unique_id=1774450692 groups=["enemy_hurtbox"]]
-position = Vector2(8, -4)
+position = Vector2(8, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="SwordHurtBox" unique_id=404350763]
 shape = SubResource("RectangleShape2D_b3y54")
@@ -651,6 +652,7 @@ debug_color = Color(0, 0.643634, 0.283533, 0.419608)
 libraries/ = SubResource("AnimationLibrary_m22he")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=95549414]
+path_desired_distance = 3.0
 debug_path_custom_color = Color(1, 0, 0, 1)
 
 [node name="Timer" type="Timer" parent="." unique_id=604409881]

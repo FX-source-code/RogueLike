@@ -157,6 +157,7 @@ func _physics_process(delta :float) -> void:
 		velocity = velocity.lerp(direction_velocity, clamp(lerp_speed * delta, 0, 1))
 		move_and_slide()
 
+
 func create_path() -> void :
 	if not is_instance_valid(entity_to_follow) :
 		return

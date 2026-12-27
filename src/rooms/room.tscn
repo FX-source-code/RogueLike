@@ -4,12 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://dra5polvbwhf7" path="res://src/entities/player/player.tscn" id="2_pdypr"]
 [ext_resource type="PackedScene" uid="uid://8t3kb8veo7h7" path="res://src/entities/monsters/Skeleton1.tscn" id="3_7i7i2"]
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_7i7i2"]
-vertices = PackedVector2Array(284, 140, 84, 140, 148, 132, 172, 132, 124, 132, 260, 108, 236, 108, 244, 100, 284, 68, 220, 100, 196, 132, 196, 108, 260, 132, 84, 68, 124, 108, 236, 132, 180, 108, 180, 76, 220, 76, 156, 116, 172, 116, 244, 76, 156, 76, 148, 108)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 2, 1), PackedInt32Array(5, 6, 7, 8), PackedInt32Array(9, 7, 6, 10, 11), PackedInt32Array(8, 0, 12, 5), PackedInt32Array(4, 1, 13, 14), PackedInt32Array(6, 15, 10), PackedInt32Array(9, 11, 16, 17, 18), PackedInt32Array(19, 20, 3, 2), PackedInt32Array(8, 7, 21), PackedInt32Array(13, 8, 21, 18), PackedInt32Array(13, 18, 17), PackedInt32Array(13, 17, 22), PackedInt32Array(14, 13, 22, 23), PackedInt32Array(23, 22, 19, 2), PackedInt32Array(0, 3, 10), PackedInt32Array(0, 10, 15), PackedInt32Array(0, 15, 12)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(80, 64, 288, 64, 289, 144, 192, 144, 80, 144)])
-parsed_geometry_type = 1
-agent_radius = 4.0
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_0bf0a"]
+vertices = PackedVector2Array(224, 76, 224, 139, 176, 132, 176, 76, 256, 100, 257, 100, 257, 101, 271, 101, 271, 100, 272, 100, 272, 62, 283, 62, 283, 139, 240, 139, 240, 76, 239, 76, 239, 75, 225, 75, 225, 76, 175, 76, 175, 75, 161, 75, 161, 76, 160, 76, 160, 132, 161, 132, 161, 133, 144, 132, 144, 92, 143, 92, 143, 91, 129, 91, 129, 92, 128, 92, 128, 132, 129, 132, 129, 133, 143, 133, 143, 132, 175, 133, 175, 132, 256, 62, 85, 62, 85, 139)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(0, 2, 3), PackedInt32Array(4, 5, 6), PackedInt32Array(7, 8, 9), PackedInt32Array(9, 10, 11), PackedInt32Array(9, 11, 12), PackedInt32Array(7, 9, 12), PackedInt32Array(7, 12, 13), PackedInt32Array(6, 7, 13), PackedInt32Array(14, 15, 16), PackedInt32Array(17, 18, 0), PackedInt32Array(3, 19, 20), PackedInt32Array(21, 22, 23), PackedInt32Array(24, 25, 26), PackedInt32Array(24, 26, 27), PackedInt32Array(23, 24, 27), PackedInt32Array(23, 27, 28), PackedInt32Array(28, 29, 30), PackedInt32Array(23, 28, 30), PackedInt32Array(31, 32, 33), PackedInt32Array(34, 35, 36), PackedInt32Array(37, 38, 27), PackedInt32Array(39, 40, 2), PackedInt32Array(4, 6, 13), PackedInt32Array(4, 13, 14), PackedInt32Array(41, 4, 14), PackedInt32Array(41, 14, 16), PackedInt32Array(42, 41, 16), PackedInt32Array(42, 16, 17), PackedInt32Array(42, 17, 0), PackedInt32Array(39, 2, 1), PackedInt32Array(39, 1, 43), PackedInt32Array(26, 39, 43), PackedInt32Array(37, 27, 26), PackedInt32Array(37, 26, 43), PackedInt32Array(36, 37, 43), PackedInt32Array(34, 36, 43), PackedInt32Array(34, 43, 42), PackedInt32Array(33, 34, 42), PackedInt32Array(31, 33, 42), PackedInt32Array(0, 3, 20), PackedInt32Array(42, 0, 20), PackedInt32Array(42, 20, 21), PackedInt32Array(31, 42, 21), PackedInt32Array(31, 21, 23), PackedInt32Array(31, 23, 30)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(80, 55, 288, 55, 288, 144, 80, 144)])
+sample_partition_type = 1
+agent_radius = 5.0
 
 [node name="Room" type="Node2D" unique_id=1735330055]
 y_sort_enabled = true
@@ -22,12 +22,13 @@ navigation_enabled = false
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=603015337]
 y_sort_enabled = true
-navigation_polygon = SubResource("NavigationPolygon_7i7i2")
+navigation_polygon = SubResource("NavigationPolygon_0bf0a")
 
 [node name="Walls" type="TileMapLayer" parent="NavigationRegion2D" unique_id=1671410854]
 y_sort_enabled = true
-tile_map_data = PackedByteArray("AAAEAAMAAAAAAAIAAAAEAAQAAAAAAAMAAAAEAAUAAAAAAAEAAAAEAAYAAAAAAAMAAAAEAAcAAAAAAAEAAAAEAAgAAAAAAAEAAAAEAAkAAAAAAAQAAAAFAAMAAAAEAAAAAAAFAAkAAAABAAQAAAAGAAMAAAABAAAAAAAGAAkAAAADAAQAAAAHAAMAAAADAAAAAAAHAAkAAAABAAQAAAAIAAMAAAABAAAAAAAIAAkAAAAEAAQAAAAJAAMAAAABAAAAAAAJAAkAAAADAAQAAAAKAAMAAAADAAAAAAAKAAkAAAADAAQAAAALAAMAAAAEAAAAAAAMAAMAAAACAAAAAAAMAAkAAAADAAQAAAANAAMAAAABAAAAAAANAAkAAAABAAQAAAAOAAMAAAAEAAAAAAAOAAkAAAADAAQAAAAPAAMAAAABAAAAAAAPAAkAAAABAAQAAAAQAAMAAAACAAAAAAAQAAkAAAAEAAQAAAARAAMAAAAEAAAAAAARAAkAAAAEAAQAAAASAAMAAAAFAAAAAAASAAQAAAAFAAIAAAASAAUAAAAFAAEAAAASAAYAAAAFAAMAAAASAAcAAAAFAAMAAAASAAgAAAAFAAEAAAASAAkAAAAFAAQAAAAKAAUAAAAFAAIAAAAKAAYAAAAFAAIAAAALAAcAAAAFAAIAAAAOAAUAAAAFAAIAAAAPAAcAAAAFAAIAAAAIAAcAAAAFAAIAAAA=")
+tile_map_data = PackedByteArray("AAAEAAMAAAAAAAIAAAAEAAQAAAAAAAMAAAAEAAUAAAAAAAEAAAAEAAYAAAAAAAMAAAAEAAcAAAAAAAEAAAAEAAgAAAAAAAEAAAAEAAkAAAAAAAQAAAAFAAMAAAAEAAAAAAAFAAkAAAABAAQAAAAGAAMAAAABAAAAAAAGAAkAAAADAAQAAAAHAAMAAAADAAAAAAAHAAkAAAABAAQAAAAIAAMAAAABAAAAAAAIAAkAAAAEAAQAAAAJAAMAAAABAAAAAAAJAAkAAAADAAQAAAAKAAMAAAADAAAAAAAKAAkAAAADAAQAAAALAAMAAAAEAAAAAAAMAAMAAAACAAAAAAAMAAkAAAADAAQAAAANAAMAAAABAAAAAAANAAkAAAABAAQAAAAOAAMAAAAEAAAAAAAOAAkAAAADAAQAAAAPAAMAAAABAAAAAAAPAAkAAAABAAQAAAAQAAMAAAACAAAAAAAQAAkAAAAEAAQAAAARAAMAAAAEAAAAAAARAAkAAAAEAAQAAAASAAMAAAAFAAAAAAASAAQAAAAFAAIAAAASAAUAAAAFAAEAAAASAAYAAAAFAAMAAAASAAcAAAAFAAMAAAASAAgAAAAFAAEAAAASAAkAAAAFAAQAAAAKAAUAAAAGAAQAAAAKAAYAAAAGAAQAAAAOAAUAAAAGAAQAAAAIAAcAAAAGAAUAAAAKAAcAAAAGAAUAAAAIAAYAAAAGAAQAAAAOAAYAAAAGAAUAAAAOAAcAAAAGAAUAAAAOAAgAAAAGAAQAAAAQAAQAAAAGAAQAAAAQAAUAAAAGAAUAAAA=")
 tile_set = ExtResource("1_t665v")
+navigation_enabled = false
 
 [node name="Decor" type="TileMapLayer" parent="." unique_id=830945488]
 y_sort_enabled = true
@@ -35,21 +36,21 @@ tile_map_data = PackedByteArray("AAANAAMAAAAFAAcAAAAOAAMAAAAGAAcAAAARAAgAAAAHAAc
 tile_set = ExtResource("1_t665v")
 navigation_enabled = false
 
-[node name="Skeleton1" parent="." unique_id=2132981638 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(191, 92)
+[node name="Skeleton1" parent="." unique_id=2008014270 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
+position = Vector2(186, 86)
 entity_to_follow = NodePath("../Player")
 
-[node name="Skeleton2" parent="." unique_id=2008014270 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(260, 86)
+[node name="Skeleton2" parent="." unique_id=976420832 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
+position = Vector2(264, 129)
 entity_to_follow = NodePath("../Player")
 
-[node name="Skeleton3" parent="." unique_id=336671898 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(160, 132)
+[node name="Skeleton3" parent="." unique_id=1123254460 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
+position = Vector2(278, 77)
 entity_to_follow = NodePath("../Player")
 
-[node name="Skeleton4" parent="." unique_id=2145834655 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
-position = Vector2(223, 124)
+[node name="Skeleton4" parent="." unique_id=1694690105 node_paths=PackedStringArray("entity_to_follow") instance=ExtResource("3_7i7i2")]
+position = Vector2(185, 135)
 entity_to_follow = NodePath("../Player")
 
 [node name="Player" parent="." unique_id=1953785614 instance=ExtResource("2_pdypr")]
-position = Vector2(128, 96)
+position = Vector2(99, 90)
