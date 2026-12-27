@@ -14,13 +14,12 @@ These files are included only as part of this game. **Please do not reuse them f
  
 License: [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
  
-Changes made: added attack animations.
+Changes made: completed the attack animations (only the first frame existed in the original).
  
 ## Attack animation
  
-Made by FX, as an addition to the Tiny 16 character sprites credited above.
+First frame from the original sprites; remaining frames by FX.
  
 ## Note
  
 Any license applied to the source code of this repository does not cover the assets listed above.
- 
