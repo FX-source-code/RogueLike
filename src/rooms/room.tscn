@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c3atmlwsvfu14"]
 
+[ext_resource type="PackedScene" uid="uid://qki8tm17wjme" path="res://src/hud/hud.tscn" id="1_8eo6q"]
 [ext_resource type="TileSet" uid="uid://b4qyknydu6iyp" path="res://assets/tilesets/room.tres" id="1_t665v"]
 [ext_resource type="PackedScene" uid="uid://dra5polvbwhf7" path="res://src/entities/player/player.tscn" id="2_pdypr"]
 [ext_resource type="PackedScene" uid="uid://8t3kb8veo7h7" path="res://src/entities/monsters/Skeleton1.tscn" id="3_7i7i2"]
@@ -13,6 +14,8 @@ agent_radius = 5.0
 
 [node name="Room" type="Node2D" unique_id=1735330055]
 y_sort_enabled = true
+
+[node name="Hud" parent="." unique_id=339233561 instance=ExtResource("1_8eo6q")]
 
 [node name="Floor" type="TileMapLayer" parent="." unique_id=1281357659]
 z_index = -1

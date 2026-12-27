@@ -12,14 +12,14 @@ func _ready():
 	if not is_instance_valid(player) :
 		player = get_tree().get_first_node_in_group("player")
 	
-	update(player.health, player.max_health)
+	process_update.call_deferred()
 	
 	player.damage_taken.connect(process_update)
 	player.health_healed.connect(process_update)
 	player.max_health_increased.connect(process_update)
 	player.max_health_decreased.connect(process_update)
 
-func process_update(_first_value :float, _second_value :float) :
+func process_update(_first_value :float = 0, _second_value :float = 0) :
 	update(player.health, player.max_health)
 
 func update(health :float, max_health :float) :

@@ -22,5 +22,5 @@ half_heart = SubResource("AtlasTexture_3phq6")
 empty_heart = SubResource("AtlasTexture_ony6l")
 
 [node name="HeartContainer" type="HBoxContainer" parent="." unique_id=933884897]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 16.0
+offset_bottom = 16.0

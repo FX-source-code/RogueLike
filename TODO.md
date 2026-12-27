@@ -2,4 +2,5 @@
 ## Effects :
 - Lighting
 - Blinking when invincibility
-- Red in the damage animation
+## Game Mecanics
+- Attack only one enemy at a time (except for enchants)
