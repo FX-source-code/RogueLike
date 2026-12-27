@@ -1,4 +1,5 @@
 extends Entity
+class_name Player
 
 @export_category("Movement")
 @export var speed :int = 55

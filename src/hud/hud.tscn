@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://qki8tm17wjme"]
+
+[ext_resource type="Script" uid="uid://bx23g8gghrg6e" path="res://src/hud/hud.gd" id="1_t0re6"]
+[ext_resource type="Texture2D" uid="uid://xrv03fo6miyq" path="res://assets/hud/hearts.png" id="2_3phq6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0re6"]
+atlas = ExtResource("2_3phq6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3phq6"]
+atlas = ExtResource("2_3phq6")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ony6l"]
+atlas = ExtResource("2_3phq6")
+region = Rect2(32, 0, 16, 16)
+
+[node name="Hud" type="CanvasLayer" unique_id=339233561]
+script = ExtResource("1_t0re6")
+full_heart = SubResource("AtlasTexture_t0re6")
+half_heart = SubResource("AtlasTexture_3phq6")
+empty_heart = SubResource("AtlasTexture_ony6l")
+
+[node name="HeartContainer" type="HBoxContainer" parent="." unique_id=933884897]
+offset_right = 40.0
+offset_bottom = 40.0
