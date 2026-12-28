@@ -19,7 +19,6 @@ var health :float
 var is_dead :bool = false
 var is_invincible :bool = false
 var is_stunned :bool = false
-var stun_duration :float = default_stun_time
 
 func _ready() -> void :
 	health = max_health
@@ -51,6 +50,8 @@ func take_damage(value :float) -> void :
 	invincible(default_invincible_time)
 
 func decrease_max_health(value :float) -> void :
+	if is_dead :
+		return
 	max_health -= value
 	if health > max_health :
 		health = max_health
@@ -66,10 +67,14 @@ func decrease_max_health(value :float) -> void :
 	invincible(default_invincible_time)
 
 func increase_max_health(value :float) -> void :
+	if is_dead :
+		return
 	max_health += value
 	max_health_increased.emit(max_health, value)
 
 func heal(value :float) -> void :
+	if is_dead :
+		return
 	health += value
 	
 	if health > max_health :
@@ -78,7 +83,7 @@ func heal(value :float) -> void :
 	health_healed.emit(health, value)
 
 func die() -> void :
-	if is_dead == true :
+	if is_dead :
 		return
 	
 	is_dead = true

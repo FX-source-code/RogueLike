@@ -7,7 +7,7 @@ func _ready() -> void :
 	if not is_instance_valid(player) :
 		player = get_tree().get_first_node_in_group("player")
 
-func _physics_process(_delta) -> void :
+func _physics_process(_delta :float) -> void :
 	if not is_instance_valid(room) or not is_instance_valid(player):
 		return
 	

@@ -33,7 +33,7 @@ var last_direction :Vector2 = Vector2.ZERO
 var can_attack :bool = true
 var want_attack :bool = false
 
-func _ready() -> void:
+func _ready() -> void :
 	if not is_instance_valid(entity_to_follow) :
 		entity_to_follow = get_tree().get_first_node_in_group("player")
 	
@@ -50,13 +50,13 @@ func _ready() -> void:
 	
 	super()
 
-func _on_area_entered(area :Area2D) -> void:
+func _on_area_entered(area :Area2D) -> void :
 	if not area.is_in_group("player_hurtbox") :
 		return
 	take_damage(1)
 
-func take_damage(value :float) -> void:
-	if is_invincible:
+func take_damage(value :float) -> void :
+	if is_invincible :
 		return
 	
 	super(value)
@@ -76,7 +76,7 @@ func take_damage(value :float) -> void:
 	else :
 		animation_player.play("take_damage_left")
 	
-	stun_duration = animation_player.current_animation_length + 0.2
+	var stun_duration :float = animation_player.current_animation_length + 0.2
 	
 	await stun(stun_duration)
 	
@@ -91,7 +91,7 @@ func take_damage(value :float) -> void:
 	
 	playback.start("MoveState")
 
-func die() -> void:
+func die() -> void :
 	if is_dead == true :
 		return
 	
@@ -112,18 +112,18 @@ func die() -> void:
 	
 	queue_free()
 
-func _on_timer_timeout() :
+func _on_timer_timeout() -> void :
 	create_path()
 
-func _physics_process(delta :float) -> void:
-	if is_dead or is_stunned:
+func _physics_process(delta :float) -> void :
+	if is_dead or is_stunned :
 		return
 	
 	var state :String = playback.get_current_node()
 	
 	want_attack = is_instance_valid(target) and global_position.distance_to(target.global_position) <= attack_range
 	
-	if state == "AttackState":
+	if state == "AttackState" :
 		direction = Vector2.ZERO
 		
 		velocity = velocity.lerp(Vector2.ZERO, clamp(lerp_speed * delta, 0, 1))
@@ -168,7 +168,7 @@ func start_cooldown() -> void :
 	await get_tree().create_timer(attack_cooldown_duration + animation_player.get_animation("attack_left").length).timeout
 	can_attack = true
 
-func face(dir) :
+func face(dir :Vector2) -> void :
 	if abs(dir.x) > facing_threshold :
 		last_direction = dir
 		var direction_vector :Vector2 = Vector2(dir.x, -dir.y)
